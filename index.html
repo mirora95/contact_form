@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Form · Preview & validate</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="form-container">
+        <h2>📬 Contact us</h2>
+
+        <!-- main form: POST to test server (httpbin for demo) -->
+        <form id="contactForm" method="POST" action="https://httpbin.org/post" novalidate>
+            <div class="form-grid">
+                <!-- name & email side by side -->
+                <div class="field-row">
+                    <div class="field-group">
+                        <label for="fullname">Full name *</label>
+                        <input type="text" id="fullname" name="name" placeholder="e.g. Alex Rivera" autocomplete="off">
+                    </div>
+                    <div class="field-group">
+                        <label for="email">Email address *</label>
+                        <input type="email" id="email" name="email" placeholder="alex@example.com">
+                    </div>
+                </div>
+
+                <!-- phone & message (phone standalone, message below) -->
+                <div class="field-group">
+                    <label for="phone">Phone number * (10 digits)</label>
+                    <input type="tel" id="phone" name="phone" placeholder="4155551234">
+                    <div class="inline-hint">digits only, no dashes or spaces</div>
+                </div>
+
+                <div class="field-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" placeholder="What would you like to tell us?"></textarea>
+                </div>
+
+                <!-- preferred contact method : radio -->
+                <div class="radio-group">
+                    <label style="text-transform: none; font-weight: 600;">Preferred contact method</label>
+                    <div class="radio-options">
+                        <label><input type="radio" name="contactMethod" value="Email" checked> 📧 Email</label>
+                        <label><input type="radio" name="contactMethod" value="Phone"> 📞 Phone</label>
+                        <label><input type="radio" name="contactMethod" value="Both"> 📨 Both</label>
+                    </div>
+                </div>
+
+                <!-- inquiry type dropdown -->
+                <div class="field-group">
+                    <label for="inquiry">Inquiry type</label>
+                    <select id="inquiry" name="inquiryType">
+                        <option value="General Inquiry">General Inquiry</option>
+                        <option value="Support Request">Support Request</option>
+                        <option value="Feedback">Feedback</option>
+                    </select>
+                </div>
+
+                <!-- error messages will appear here -->
+                <div id="errorDisplay" class="error-box" style="display: none;"></div>
+
+                <!-- buttons: preview (GET) & submit (POST) -->
+                <div class="button-bar">
+                    <button type="button" id="previewBtn">🔎 Preview (GET)</button>
+                    <button type="submit" class="primary" id="submitBtn">📨 Send via POST</button>
+                </div>
+            </div>
+        </form>
+
+        <!-- preview section – appears only after GET preview -->
+        <div id="previewContainer" class="preview-card" style="display: none;">
+            <h3>Preview (from GET data)</h3>
+            <div id="previewContent" class="preview-content">
+                <!-- filled dynamically -->
+            </div>
+            <p style="font-size:0.9rem; margin-top:0.8rem; color:#2b5b78;">✱ You can now edit and submit via POST.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
